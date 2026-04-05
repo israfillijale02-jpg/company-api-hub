@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/company_api_hub
+    username: admin
+    password: admin
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+
+server:
+  port: 8081
+
+
+jwt:
+  secret: ${JWT_SECRET:bXktc2VjcmV0LWtleS1mb3ItY29tcGFueS1hcGktaHVi}
+  access-token-expiration: ${JWT_ACCESS_EXPIRATION:600000}
+  refresh-token-expiration: ${JWT_REFRESH_EXPIRATION:6000000}
+
