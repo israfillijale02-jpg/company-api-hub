@@ -2,11 +2,8 @@ package com.jale.company_api_hub.controller;
 
 import com.jale.company_api_hub.dto.AdminResponse;
 import com.jale.company_api_hub.dto.CreateAdminRequest;
-import com.jale.company_api_hub.model.AdminUser;
-import com.jale.company_api_hub.model.Company;
 import com.jale.company_api_hub.service.AdminService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController

@@ -1,6 +1,8 @@
 package com.jale.company_api_hub.service;
 
+import com.jale.company_api_hub.dto.JwtCredentials;
 import com.jale.company_api_hub.model.AdminUser;
+import com.jale.company_api_hub.model.Role;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -11,6 +13,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.UUID;
 
@@ -61,19 +64,30 @@ public class JwtService {
                 .compact();
     }
 
+    public JwtCredentials extractCredentials(String token){
+        Claims claims = extractClaims(token);
+
+        return JwtCredentials.builder()
+                .id(claims.getId())
+                .sub(claims.getSubject())
+                .role(claims.get("role", Role.class))
+                .companyId(claims.get("companyId", Integer.class))
+                .build();
+
+    }
+
     public String extractUsername(String token) {
         return extractClaims(token).getSubject();
     }
 
-    public boolean isValid(String token, UserDetails user) {
-        return extractUsername(token)
-                .equals(user.getUsername()) && !isExpired(token);
+    public boolean isValid(String token) {
+        return !extractClaims(token).getExpiration().before(new Date());
+
     }
 
-    private boolean isExpired(String token) {
-        return extractClaims(token)
-                .getExpiration().before(new Date());
-    }
+
+
+
 
     private Claims extractClaims(String token) {
         return Jwts.parser()

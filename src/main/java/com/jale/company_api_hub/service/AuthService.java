@@ -9,6 +9,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 import java.util.UUID;
 
 @RequiredArgsConstructor
@@ -70,5 +71,18 @@ public class AuthService {
 
         adminUserRepository.save(user);
 
+    }
+
+    public AdminUser authenticate(String email, String password) {
+
+        Optional<AdminUser> user = adminUserRepository.findByEmail(email);
+        if (!passwordEncoder.matches(password, user.get().getPassword())) {
+            throw new RuntimeException("user not found");
+        }
+        return user.orElse(null);
+    }
+
+    public AdminUser findByEmail(String email) {
+        return adminUserRepository.findByEmail(email).orElseThrow();
     }
 }
