@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.List;
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
@@ -31,25 +32,22 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String header = request.getHeader("Authorization");
 
-
-        if (header == null || !header.startsWith("Bearer ")) {
-            filterChain.doFilter(request, response);
-            return;
-        }
+        if (header != null && header.startsWith("Bearer ")) {
 
             String token = header.substring(7);
 
-        if (jwtService.isValid(token)) {
-            JwtCredentials credentials = jwtService.extractCredentials(token);
+            if (jwtService.isValid(token)) {
+                JwtCredentials credentials = jwtService.extractCredentials(token);
 
-            UsernamePasswordAuthenticationToken auth =
-                    new UsernamePasswordAuthenticationToken(credentials, null);
 
-            SecurityContextHolder.getContext().setAuthentication(auth);
-        }
+                UsernamePasswordAuthenticationToken auth =
+                        new UsernamePasswordAuthenticationToken(credentials, null, List.of(credentials.getRole()));
+
+                SecurityContextHolder.getContext().setAuthentication(auth);
+            }
 
             filterChain.doFilter(request, response);
         }
-
+    }
 
 }

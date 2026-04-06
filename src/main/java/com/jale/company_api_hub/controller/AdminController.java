@@ -3,6 +3,7 @@ package com.jale.company_api_hub.controller;
 import com.jale.company_api_hub.dto.AdminResponse;
 import com.jale.company_api_hub.dto.CreateAdminRequest;
 import com.jale.company_api_hub.service.AdminService;
+import com.jale.company_api_hub.service.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 public class AdminController {
 
     private final AdminService adminService;
+
 
     @PostMapping("/create")
     public void createAdmin(@RequestBody CreateAdminRequest request){
@@ -29,4 +31,5 @@ public class AdminController {
                                 @RequestParam Long companyId){
         adminService.deleteAdminByIdAndCompanyId(id, companyId);
     }
+
 }

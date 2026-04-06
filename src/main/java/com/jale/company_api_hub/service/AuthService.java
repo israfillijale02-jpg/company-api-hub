@@ -76,11 +76,13 @@ public class AuthService {
     public AdminUser authenticate(String email, String password) {
 
         Optional<AdminUser> user = adminUserRepository.findByEmail(email);
-        if (!passwordEncoder.matches(password, user.get().getPassword())) {
-            throw new RuntimeException("user not found");
+        if (passwordEncoder.matches(password, user.get().getPassword())) {
+            return user.orElse(null);
         }
-        return user.orElse(null);
+        throw new RuntimeException("user not found");
     }
+
+
 
     public AdminUser findByEmail(String email) {
         return adminUserRepository.findByEmail(email).orElseThrow();
