@@ -19,10 +19,10 @@ public class ProjectService {
     private final ProjectRepository projectRepository;
     private final AdminUserRepository adminUserRepository;
 
-    public void create(CreateProjectRequest request){
+    public void create(CreateProjectRequest request, Integer userId){
 
         AdminUser admin = adminUserRepository.
-                getAdminById(request.getAdminId());
+                getAdminById(userId);
 
         Project project = Project.builder()
                 .description(request.getDescription())
@@ -38,13 +38,13 @@ public class ProjectService {
         projectRepository.save(project);
     }
 
-    public ProjectResponse getProjectByIdAndCompanyId(Long projectId, Long companyId){
+    public ProjectResponse getProjectByIdAndCompanyId(Long projectId, Integer companyId){
         Project project = projectRepository
                 .findByIdAndCompanyId(projectId, companyId);
         return mapToResponse(project);
     }
 
-    public void deleteProjectByIdAndCompanyId(Long projectId, Long companyId){
+    public void deleteProjectByIdAndCompanyId(Long projectId, Integer companyId){
         Project project = projectRepository
                 .findByIdAndCompanyId(projectId, companyId);
         projectRepository.delete(project);
@@ -58,6 +58,7 @@ public class ProjectService {
                 .description(project.getDescription())
                 .callbackUrl(project.getCallbackUrl())
                 .status(project.getStatus())
+                .adminId(project.getCreatedBy().getId())
                 .build();
     }
 

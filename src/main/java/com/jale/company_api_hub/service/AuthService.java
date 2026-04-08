@@ -26,7 +26,6 @@ public class AuthService {
         Company company = Company.builder()
                 .name(request.getCompanyName())
                 .companyEmail(request.getCompanyEmail())
-                .verified(false)
                 .status("ACTIVE")
                 .createdAt(LocalDateTime.now())
                 .build();
@@ -75,9 +74,9 @@ public class AuthService {
 
     public AdminUser authenticate(String email, String password) {
 
-        Optional<AdminUser> user = adminUserRepository.findByEmail(email);
-        if (passwordEncoder.matches(password, user.get().getPassword())) {
-            return user.orElse(null);
+        AdminUser user = adminUserRepository.findByEmail(email).orElseThrow();
+        if (passwordEncoder.matches(password, user.getPassword())) {
+            return user;
         }
         throw new RuntimeException("user not found");
     }

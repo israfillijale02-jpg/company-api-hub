@@ -9,10 +9,10 @@ public interface AdminUserRepository extends JpaRepository<AdminUser, Long> {
 
     Optional<AdminUser> findByEmail(String email);
 
-    Optional<AdminUser> getAdminByIdAndCompanyId(Long id, Long companyId);
+    Optional<AdminUser> getAdminByIdAndCompanyId(Long id, Integer companyId);
 
 
-    void deleteAdminByIdAndCompanyId(Long id, Long companyId);
+    void deleteAdminByIdAndCompanyId(Long id, Integer companyId);
 
-    AdminUser getAdminById(Long adminId);
+    AdminUser getAdminById(Integer adminId);
 }

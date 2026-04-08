@@ -17,6 +17,7 @@ public class AuthController {
     private final AuthService authService;
     private final JwtService jwtService;
 
+
     @PostMapping("/register-company")
     public void register(@RequestBody RegisterCompanyRequest request){
          authService.register(request);
@@ -34,27 +35,25 @@ public class AuthController {
 
         AdminUser user = authService.authenticate(request.getEmail(), request.getPassword());
 
-        return tokenResponse(user);
-    }
-
-
-    @PostMapping("/refresh")
-    public AuthResponse refresh(@RequestBody String refreshToken) {
-
-        String email = jwtService.extractUsername(refreshToken);
-        AdminUser user = authService.findByEmail(email);
-
-        return tokenResponse(user);
-    }
-
-
-
-
-
-    private AuthResponse tokenResponse(AdminUser user){
         return AuthResponse.builder()
                 .accessToken(jwtService.generateAccessToken(user))
                 .refreshToken(jwtService.generateRefreshToken(user))
                 .build();
     }
+
+
+    @PostMapping("/refresh")
+    public AuthResponse refresh(@RequestHeader(value = "Authorization") String refreshToken) {
+
+        String token = refreshToken.substring(7);
+
+        String email = jwtService.extractUsername(token);
+        AdminUser user = authService.findByEmail(email);
+
+        return AuthResponse.builder()
+                .accessToken(jwtService.generateAccessToken(user))
+                .refreshToken(jwtService.generateRefreshToken(user))
+                .build();
+    }
+
 }

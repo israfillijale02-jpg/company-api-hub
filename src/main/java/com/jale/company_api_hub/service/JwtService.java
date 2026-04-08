@@ -31,7 +31,6 @@ public class JwtService {
     private long refreshTokenExpiration;
 
 
-
     public String generateAccessToken(UserDetails user) {
 
         AdminUser admin = (AdminUser) user;
@@ -41,8 +40,9 @@ public class JwtService {
                 .add("type", "ACCESS")
                 .and()
                 .id(UUID.randomUUID().toString())
-                .subject(user.getUsername())
-                .claim("role", admin.getRole().name())
+                .subject(admin.getEmail())
+                .claim("userId", admin.getId())
+                .claim("role", admin.getRole())
                 .claim("companyId", admin.getCompany().getId())
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + accessTokenExpiration))
@@ -69,10 +69,10 @@ public class JwtService {
         return JwtCredentials.builder()
                 .id(claims.getId())
                 .sub(claims.getSubject())
-                .role(claims.get("role", Role.class))
+                .userId(claims.get("userId", Integer.class))
+                .role(claims.get("role", String.class))
                 .companyId(claims.get("companyId", Integer.class))
                 .build();
-
     }
 
     public String extractUsername(String token) {
@@ -81,9 +81,7 @@ public class JwtService {
 
     public boolean isValid(String token) {
         return !extractClaims(token).getExpiration().before(new Date());
-
     }
-
 
 
 
@@ -94,9 +92,7 @@ public class JwtService {
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
-
     }
-
 
     private SecretKey getSigningKey() {
         byte[] keyBytes = Decoders.BASE64.decode(secretKey);

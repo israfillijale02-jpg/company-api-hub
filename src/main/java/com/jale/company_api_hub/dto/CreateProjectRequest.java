@@ -14,5 +14,4 @@ public class CreateProjectRequest {
     private String description;
     private String callbackUrl;
     private Integer requestsPerMinuteLimit;
-    private Long adminId;
 }

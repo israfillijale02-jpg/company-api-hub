@@ -13,22 +13,32 @@ import org.springframework.web.bind.annotation.*;
 public class AdminController {
 
     private final AdminService adminService;
+    private final JwtService jwtService;
 
 
     @PostMapping("/create")
-    public void createAdmin(@RequestBody CreateAdminRequest request){
-        adminService.createAdmin(request);
+    public void createAdmin(@RequestBody CreateAdminRequest request,
+                            @RequestHeader(value = "Authorization") String authorization){
+        String token = authorization.substring(7);
+        Integer companyId = jwtService.extractCredentials(token).getCompanyId();
+        adminService.createAdmin(request, companyId);
     }
 
     @GetMapping("/{id}")
     public AdminResponse getAdminById(@PathVariable Long id,
-                                      @RequestParam Long companyId){
+                                      @RequestHeader(value = "Authorization") String authorization){
+        String token = authorization.substring(7);
+        Integer companyId = jwtService.extractCredentials(token).getCompanyId();
+
         return adminService.getAdminByIdAndCompanyId(id, companyId);
     }
 
     @DeleteMapping("/{id}")
     public void deleteAdminById(@PathVariable Long id,
-                                @RequestParam Long companyId){
+                                @RequestHeader(value = "Authorization") String authorization){
+        String token = authorization.substring(7);
+        Integer companyId = jwtService.extractCredentials(token).getCompanyId();
+
         adminService.deleteAdminByIdAndCompanyId(id, companyId);
     }
 

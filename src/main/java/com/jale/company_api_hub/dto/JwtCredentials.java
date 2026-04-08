@@ -14,8 +14,9 @@ public class JwtCredentials {
 
     private String id;
     private String sub;
-    private Role role;
+    private String role;
     private Integer companyId;
+    private Integer userId;
 }
 
 
