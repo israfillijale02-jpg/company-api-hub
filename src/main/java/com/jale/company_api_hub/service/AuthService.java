@@ -21,6 +21,7 @@ public class AuthService {
     private final AdminUserRepository adminUserRepository;
     private final PasswordEncoder passwordEncoder;
     private final VerificationTokenRepository verificationTokenRepository;
+    private final ApiKeyService apiKeyService;
 
     public void register(RegisterCompanyRequest request){
         Company company = Company.builder()
@@ -28,6 +29,7 @@ public class AuthService {
                 .companyEmail(request.getCompanyEmail())
                 .status("ACTIVE")
                 .createdAt(LocalDateTime.now())
+                .apiKey(UUID.randomUUID().toString())
                 .build();
 
         companyRepository.save(company);
@@ -69,6 +71,7 @@ public class AuthService {
         user.setEmailVerified(true);
 
         adminUserRepository.save(user);
+
 
     }
 

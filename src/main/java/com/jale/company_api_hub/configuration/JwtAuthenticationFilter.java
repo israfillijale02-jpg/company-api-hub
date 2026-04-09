@@ -46,7 +46,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                 List.of(new SimpleGrantedAuthority(credentials.getRole())));
 
 
-
                 SecurityContextHolder.getContext().setAuthentication(auth);
             }
 

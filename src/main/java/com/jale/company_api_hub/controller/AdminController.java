@@ -2,7 +2,9 @@ package com.jale.company_api_hub.controller;
 
 import com.jale.company_api_hub.dto.AdminResponse;
 import com.jale.company_api_hub.dto.CreateAdminRequest;
+import com.jale.company_api_hub.model.Company;
 import com.jale.company_api_hub.service.AdminService;
+import com.jale.company_api_hub.service.ApiKeyService;
 import com.jale.company_api_hub.service.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -13,33 +15,27 @@ import org.springframework.web.bind.annotation.*;
 public class AdminController {
 
     private final AdminService adminService;
-    private final JwtService jwtService;
 
 
     @PostMapping("/create")
     public void createAdmin(@RequestBody CreateAdminRequest request,
-                            @RequestHeader(value = "Authorization") String authorization){
-        String token = authorization.substring(7);
-        Integer companyId = jwtService.extractCredentials(token).getCompanyId();
-        adminService.createAdmin(request, companyId);
+                            @RequestAttribute(value = "company") Company company){
+
+        adminService.createAdmin(request, company.getId());
     }
 
     @GetMapping("/{id}")
     public AdminResponse getAdminById(@PathVariable Long id,
-                                      @RequestHeader(value = "Authorization") String authorization){
-        String token = authorization.substring(7);
-        Integer companyId = jwtService.extractCredentials(token).getCompanyId();
+                                      @RequestAttribute(value = "company") Company company){
 
-        return adminService.getAdminByIdAndCompanyId(id, companyId);
+        return adminService.getAdminByIdAndCompanyId(id, company.getId());
     }
 
     @DeleteMapping("/{id}")
     public void deleteAdminById(@PathVariable Long id,
-                                @RequestHeader(value = "Authorization") String authorization){
-        String token = authorization.substring(7);
-        Integer companyId = jwtService.extractCredentials(token).getCompanyId();
+                                @RequestAttribute(value = "company") Company company){
 
-        adminService.deleteAdminByIdAndCompanyId(id, companyId);
+        adminService.deleteAdminByIdAndCompanyId(id, company.getId());
     }
 
 }

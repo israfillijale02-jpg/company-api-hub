@@ -24,4 +24,5 @@ public class Company {
 
     private String status;
     private LocalDateTime createdAt;
+    private String apiKey;
 }

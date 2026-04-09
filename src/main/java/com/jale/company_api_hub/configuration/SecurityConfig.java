@@ -17,6 +17,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtFilter;
+    private final ApiKeyAuthenticationFilter apiKeyFilter;
 
 
     @Bean
@@ -29,6 +30,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/admins/**").hasAuthority(Role.SUPER_ADMIN.name())
                         .requestMatchers("/api/v1/projects/**").hasAuthority(Role.ADMIN.name())
                         .anyRequest().authenticated())
+                .addFilterBefore(apiKeyFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }

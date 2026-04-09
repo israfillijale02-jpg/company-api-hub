@@ -22,7 +22,7 @@ public class AdminService {
     private final PasswordEncoder passwordEncoder;
     private final CompanyRepository companyRepository;
 
-    public void createAdmin(CreateAdminRequest request, Integer companyId){
+    public void createAdmin(CreateAdminRequest request, Long companyId){
 
         if(adminUserRepository.findByEmail(request.getEmail()).isPresent()){
             throw new RuntimeException("User is already exist");
@@ -45,12 +45,12 @@ public class AdminService {
         }
     }
 
-    public AdminResponse getAdminByIdAndCompanyId(Long id, Integer companyId){
+    public AdminResponse getAdminByIdAndCompanyId(Long id, Long companyId){
         AdminUser adminUser = adminUserRepository.getAdminByIdAndCompanyId(id, companyId).orElseThrow();
         return mapToResponse(adminUser);
     }
 
-    public void deleteAdminByIdAndCompanyId(Long id, Integer companyId){
+    public void deleteAdminByIdAndCompanyId(Long id, Long companyId){
         adminUserRepository.deleteAdminByIdAndCompanyId(id, companyId);
     }
 
